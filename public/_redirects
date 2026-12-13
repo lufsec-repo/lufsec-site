@@ -1,0 +1,25 @@
+# Cloudflare Pages redirects for the old Thinkific URLs on lufsec.com.
+# 301 = permanent (page moved). 302 = temporary (goes to Thinkific while the
+# school is still online for existing students; change these when Thinkific closes).
+
+# Old Thinkific pages -> new pages
+/pages/about                      /about/              301
+/pages/contact-us                 /contact/            301
+/pages/lufsec-privacy-policy      /privacy/            301
+/pages/lufsec-terms               /terms/              301
+/collections/free-resources       /free/               301
+/collections/*                    /courses/            301
+/collections                      /courses/            301
+/blog                             https://blog.lufsec.com/  301
+/blog/*                           https://blog.lufsec.com/  301
+
+# Students, purchases and downloads -> Thinkific school (temporary)
+/users/*                          https://lufsec.thinkific.com/users/:splat                    302
+/courses/take/*                   https://lufsec.thinkific.com/courses/take/:splat             302
+/products/*                       https://lufsec.thinkific.com/products/:splat                 302
+/bundles/*                        https://lufsec.thinkific.com/bundles/:splat                  302
+/enroll/*                         https://lufsec.thinkific.com/enroll/:splat                   302
+/order/*                          https://lufsec.thinkific.com/order/:splat                    302
+/account/*                        https://lufsec.thinkific.com/account/:splat                  302
+/enrollments                      https://lufsec.thinkific.com/enrollments                     302
+/enrollments/*                    https://lufsec.thinkific.com/enrollments/:splat              302

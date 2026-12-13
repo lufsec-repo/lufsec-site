@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { YOUTUBE } from '../site';
+---
+<Base title="About" description="About LufSec and founder Luciano Ferrari: 20+ years in cybersecurity leadership, offensive security and AI security.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">About LufSec</p>
+      <h1>Meet Luciano Ferrari</h1>
+      <p class="lede">Founder of LufSec, host of Inside Cyber Minds, and a security leader who never stopped hacking.</p>
+    </div>
+  </section>
+
+  <section class="wrap-narrow section prose">
+    <p>Luciano has spent more than 20 years in cybersecurity, from network engineering and IT security in Brazil to leading global security programs in the United States. He has led security at companies including Kimberly-Clark, SC Johnson, Infineon Americas (where his work focused on automotive product security), Kaleris (as Chief Security Officer) and Stax Payments.</p>
+    <p>Along the way he has run SOC 2, ISO 27001 and PCI DSS programs, built security operations teams, and led managers, directors and engineers. He also never stopped doing the hands-on work: offensive security, hardware and IoT hacking, car hacking, and today, AI and LLM security.</p>
+    <p>LufSec is where both sides come together: practical training that teaches people to think like attackers, and consulting that helps companies defend themselves.</p>
+
+    <h2>Credentials</h2>
+    <p>CISSP, CISM, CRISC, C|CISO, CEH, ISO 27001 Lead Implementer and C|RAGE (Certified Responsible AI Governance &amp; Ethics).</p>
+
+    <h2>Community</h2>
+    <ul>
+      <li>Host of the <a href="/podcast/">Inside Cyber Minds</a> podcast and the LufSec YouTube channel ({YOUTUBE.subscribers} subscribers)</li>
+      <li>Founding President of the Global CISO Council Central Florida Chapter</li>
+      <li>Udemy instructor and author of multiple articles in Hakin9 Magazine</li>
+    </ul>
+
+    <div class="hero-actions">
+      <a class="btn" href={YOUTUBE.subscribe}>Subscribe on YouTube</a>
+      <a class="btn btn-ghost" href="/contact/">Get in touch</a>
+    </div>
+  </section>
+
+  <Newsletter />
+</Base>

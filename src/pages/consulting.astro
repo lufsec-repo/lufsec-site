@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { SERVICES } from '../site';
+---
+<Base title="Cybersecurity Consulting" description="LufSec consulting: fractional CISO, SOC 2 / ISO 27001 / PCI DSS programs, penetration and PCI segmentation testing, AI security assessments and tabletop exercises.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Work with LufSec</p>
+      <h1>Security leadership from someone who still hacks</h1>
+      <p class="lede">Luciano Ferrari has spent 20+ years leading security programs, from global manufacturers to regulated fintech, and still tests systems hands-on. LufSec brings both sides to your company.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact/">Book a call</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid grid-3">
+      {SERVICES.map((s) => (
+        <article class="service">
+          <h3>{s.title}</h3>
+          <p>{s.blurb}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section">
+      <h2 class="section-title">How it works</h2>
+      <ol class="steps">
+        <li><strong>Intro call.</strong> A short conversation about where you are and what you need.</li>
+        <li><strong>Proposal.</strong> A clear scope, timeline and fixed price or retainer.</li>
+        <li><strong>Engagement.</strong> Work under a signed statement of work, NDA and rules of engagement.</li>
+        <li><strong>Report and next steps.</strong> Findings written for engineers and executives, with a prioritized plan.</li>
+      </ol>
+      <div class="hero-actions">
+        <a class="btn" href="/contact/">Start the conversation</a>
+      </div>
+    </div>
+  </section>
+</Base>

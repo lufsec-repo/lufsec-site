@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { STUDENT_LOGIN } from '../site';
+---
+<Base title="Page not found">
+  <section class="page-hero center">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1>That page doesn't exist.</h1>
+      <p class="lede">The LufSec site recently moved. Looking for a course you bought? <a href={STUDENT_LOGIN}>Log in to your courses</a>.</p>
+      <div class="hero-actions center">
+        <a class="btn" href="/">Home</a>
+        <a class="btn btn-ghost" href="/courses/">Courses</a>
+      </div>
+    </div>
+  </section>
+</Base>

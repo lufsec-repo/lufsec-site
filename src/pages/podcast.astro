@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoCard from '../components/VideoCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { getVideos, isPodcast } from '../lib/feeds';
+import { PODCAST } from '../site';
+const episodes = (await getVideos()).filter(isPodcast);
+---
+<Base title="Inside Cyber Minds Podcast" description="Inside Cyber Minds: unscripted conversations with hackers, CISOs, researchers and founders, hosted by Luciano Ferrari.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">The podcast</p>
+      <h1>{PODCAST.name}</h1>
+      <p class="lede">Deep, unscripted conversations with hackers, CISOs, researchers, founders and security leaders, hosted by Luciano Ferrari. Many episodes are recorded onsite at DEF CON and Black Hat.</p>
+      <div class="platforms">
+        <span>Listen on</span>
+        {PODCAST.platforms.map((p) => <a href={p.href}>{p.label}</a>)}
+      </div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="grid">
+      {episodes.map((v) => <VideoCard video={v} />)}
+    </div>
+  </section>
+  <Newsletter heading="Never miss an episode" />
+</Base>

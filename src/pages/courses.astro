@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { COURSES, MENTORSHIP, FREE, STUDENT_LOGIN } from '../site';
+---
+<Base title="Courses" description="Hands-on cybersecurity courses from LufSec: AI security and prompt hacking, car hacking and IoT hacking, plus free resources.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Learn with LufSec</p>
+      <h1>Hands-on hacking courses</h1>
+      <p class="lede">Practical, lab-driven training in AI security, car hacking and IoT hacking, taught by a CISO who still breaks things for a living.</p>
+      <p class="note">Already a student? <a href={STUDENT_LOGIN}>Log in to your courses</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid grid-3">
+      {COURSES.map((c) => (
+        <article class="course">
+          <span class="tag">{c.topic} · {c.level}</span>
+          <h3>{c.title}</h3>
+          <p>{c.blurb}</p>
+          <a class="btn" href={c.udemy || c.thinkific}>{c.udemy ? 'Enroll on Udemy' : 'View course'}</a>
+        </article>
+      ))}
+    </div>
+
+    <div class="callout">
+      <div>
+        <p class="eyebrow">Live mentorship</p>
+        <h3>{MENTORSHIP.title}</h3>
+        <p>{MENTORSHIP.blurb}</p>
+      </div>
+      <a class="btn" href={MENTORSHIP.href}>Apply for a seat</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Start free</p>
+          <h2 class="section-title">Free resources</h2>
+        </div>
+        <a class="link-more" href="/free/">All free resources →</a>
+      </div>
+      <div class="grid grid-3">
+        {FREE.slice(0, 3).map((f) => (
+          <a class="course" href={f.href}>
+            <span class="tag">Free</span>
+            <h3>{f.title}</h3>
+            <p>{f.blurb}</p>
+            <span class="read-more">{f.cta} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="callout">
+      <div>
+        <h3>Training for your team</h3>
+        <p>Custom security awareness and hands-on technical training for companies, delivered live or online.</p>
+      </div>
+      <a class="btn btn-ghost" href="/contact/">Talk to us</a>
+    </div>
+  </section>
+
+  <Newsletter />
+</Base>

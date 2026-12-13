@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoCard from '../components/VideoCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { getVideos, getPosts, isPodcast, fmtDate } from '../lib/feeds';
+import { YOUTUBE, PODCAST, COURSES, MENTORSHIP, SERVICES, BLOG_URL, STUDENT_LOGIN } from '../site';
+
+const videos = await getVideos();
+const [featured, ...rest] = videos.filter((v) => !isPodcast(v));
+const latest = rest.slice(0, 6);
+const episodes = videos.filter(isPodcast).slice(0, 3);
+const posts = await getPosts(3);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Cybersecurity on YouTube · {YOUTUBE.subscribers} subscribers</p>
+        <h1>A CISO who knows how to hack.</h1>
+        <p class="lede">Hacking demos, breach breakdowns and conversations with the people defending, and breaking, the internet. From Luciano Ferrari, 20+ years in security leadership and still hands-on.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yt" href={YOUTUBE.subscribe}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+            Subscribe on YouTube
+          </a>
+          <a class="btn btn-ghost" href="/courses/">Learn to hack</a>
+        </div>
+      </div>
+      {featured && (
+        <div class="hero-video">
+          <p class="eyebrow">Latest video</p>
+          <VideoCard video={featured} large />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="wrap section" id="videos">
+    <div class="section-head">
+      <h2 class="section-title">Latest videos</h2>
+      <a class="link-more" href={YOUTUBE.url}>All videos on YouTube →</a>
+    </div>
+    <div class="grid">
+      {latest.map((v) => <VideoCard video={v} />)}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The podcast</p>
+          <h2 class="section-title">{PODCAST.name}</h2>
+          <p class="sub-left">Deep, unscripted conversations with hackers, CISOs, researchers and founders, many recorded live at DEF CON and Black Hat.</p>
+        </div>
+        <a class="link-more" href="/podcast/">All episodes →</a>
+      </div>
+      <div class="grid">
+        {episodes.map((v) => <VideoCard video={v} />)}
+      </div>
+      <div class="platforms">
+        <span>Listen on</span>
+        {PODCAST.platforms.map((p) => <a href={p.href}>{p.label}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Learn with LufSec</p>
+        <h2 class="section-title">Hands-on courses</h2>
+      </div>
+      <a class="link-more" href="/courses/">All courses →</a>
+    </div>
+    <div class="grid grid-3">
+      {COURSES.map((c) => (
+        <a class="course" href={c.udemy || c.thinkific}>
+          <span class="tag">{c.topic}</span>
+          <h3>{c.title}</h3>
+          <p>{c.blurb}</p>
+          <span class="read-more">{c.udemy ? 'View on Udemy →' : 'View course →'}</span>
+        </a>
+      ))}
+    </div>
+    <div class="callout">
+      <div>
+        <h3>{MENTORSHIP.title}</h3>
+        <p>{MENTORSHIP.blurb}</p>
+      </div>
+      <a class="btn" href={MENTORSHIP.href}>Apply for a seat</a>
+    </div>
+    <p class="note">Already a student? <a href={STUDENT_LOGIN}>Log in to your courses</a>.</p>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="band">
+      <div class="wrap section">
+        <div class="section-head">
+          <h2 class="section-title">From the blog</h2>
+          <a class="link-more" href={BLOG_URL}>All posts →</a>
+        </div>
+        <div class="grid grid-3">
+          {posts.map((p) => (
+            <a class="post" href={p.link}>
+              <time class="date">{fmtDate(p.date)}</time>
+              <h3>{p.title}</h3>
+              <p>{p.description.length > 150 ? p.description.slice(0, 147) + '…' : p.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap section">
+    <div class="consult">
+      <div>
+        <p class="eyebrow">Work with LufSec</p>
+        <h2 class="section-title">Security leadership from someone who still hacks</h2>
+        <p class="sub-left">Fractional CISO, compliance programs, penetration testing, AI security assessments and tabletop exercises.</p>
+        <a class="btn" href="/consulting/">See services</a>
+      </div>
+      <ul class="checks">
+        {SERVICES.slice(0, 5).map((s) => <li><span class="dot" aria-hidden="true">✓</span>{s.title}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Newsletter />
+</Base>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { FREE } from '../site';
+---
+<Base title="Free Cybersecurity Resources" description="Free LufSec resources: LLM prompt injection cheat sheet, cybersecurity career guide, free courses and the Break the Bot AI hacking challenge.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Start free</p>
+      <h1>Free resources</h1>
+      <p class="lede">Cheat sheets, guides, starter courses and live AI hacking practice, all free.</p>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="grid grid-3">
+      {FREE.map((f) => (
+        <article class="course">
+          <span class="tag">Free</span>
+          <h3>{f.title}</h3>
+          <p>{f.blurb}</p>
+          <a class="btn" href={f.href}>{f.cta}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <Newsletter />
+</Base>

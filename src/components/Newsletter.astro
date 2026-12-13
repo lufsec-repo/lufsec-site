@@ -1,0 +1,23 @@
+---
+import { KIT } from '../site';
+interface Props { heading?: string; text?: string }
+const {
+  heading = 'Get the weekly breakdown',
+  text = 'New videos, hacking demos and what each breach means for defenders. One email a week. Unsubscribe anytime.',
+} = Astro.props;
+---
+<section class="newsletter">
+  <div class="wrap newsletter-inner">
+    <div>
+      <h2>{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <form class="inline-form" action={`https://app.kit.com/forms/${KIT.newsletterFormId}/subscriptions`} method="post">
+      <label class="sr" for="nl-name">First name</label>
+      <input id="nl-name" name="fields[first_name]" type="text" placeholder="First name" autocomplete="given-name" />
+      <label class="sr" for="nl-email">Email</label>
+      <input id="nl-email" name="email_address" type="email" placeholder="Email address" required autocomplete="email" />
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
