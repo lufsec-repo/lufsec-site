@@ -93,7 +93,7 @@ export const COURSES = [
     level: 'Intermediate',
     blurb:
       'Attack IoT devices through their hardware and software interfaces, with hands-on labs from recon to exploitation.',
-    udemy: '',
+    udemy: 'https://www.udemy.com/course/iot-pentest/',
     thinkific: `${THINKIFIC}/products/courses/iot-hacking`,
   },
 ];
