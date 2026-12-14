@@ -22,8 +22,7 @@ LufSec LLC is a cybersecurity training and consulting company based in Winter Ga
 **Contact:**
 LufSec LLC
 Winter Garden, Florida, United States
-Email: lferrari@lufsec.com
-Phone: (407) 907-2732
+Email: info@lufsec.com
 
 ---
 
@@ -153,7 +152,7 @@ Depending on where you live, you may have the following rights regarding your pe
 - **Opt out of "sale" or "sharing" / targeted advertising:** where applicable under California, Colorado, Virginia, Connecticut, Utah, or similar state laws. LufSec does not sell personal information in the traditional sense, but you can opt out of any cross-context behavioral advertising.
 - **Non-discrimination:** we will not discriminate against you for exercising your rights.
 
-To exercise any of these rights, email **lferrari@lufsec.com** with the subject line "Privacy Request." We will verify your identity before fulfilling the request and respond within the timeframes required by applicable law.
+To exercise any of these rights, email **info@lufsec.com** with the subject line "Privacy Request." We will verify your identity before fulfilling the request and respond within the timeframes required by applicable law.
 
 If you are an EEA, UK, or Swiss resident and believe we have not addressed your concern, you have the right to lodge a complaint with your local data protection authority.
 
@@ -163,7 +162,7 @@ If you are an EEA, UK, or Swiss resident and believe we have not addressed your 
 
 We implement administrative, technical, and physical safeguards designed to protect your personal information, including encryption in transit (TLS), encrypted storage for sensitive fields, access controls and least-privilege principles, MFA for administrative access, logging and monitoring, regular patching, and periodic security assessments.
 
-However, no system is 100% secure. If you believe your account has been compromised or you have discovered a vulnerability in our Site, please contact us immediately at **lferrari@lufsec.com**. We welcome responsible disclosure.
+However, no system is 100% secure. If you believe your account has been compromised or you have discovered a vulnerability in our Site, please contact us immediately at **info@lufsec.com**. We welcome responsible disclosure.
 
 ---
 
@@ -208,6 +207,5 @@ If you have any questions, concerns, or requests regarding this Privacy Policy o
 **LufSec LLC**
 Winter Garden, Florida, United States
 
-Email: lferrari@lufsec.com
-Phone: (407) 907-2732
+Email: info@lufsec.com
 Website: https://lufsec.com

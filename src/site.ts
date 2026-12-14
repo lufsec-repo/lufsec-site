@@ -59,16 +59,14 @@ export const KIT = {
 };
 
 export const CONTACT = {
-  email: 'lferrari@lufsec.com',
-  phone: '(407) 907-2732',
-  phoneHref: 'tel:+14079072732',
+  email: 'info@lufsec.com',
   location: 'Winter Garden, Florida',
 };
 
 /*
   COURSES
-  Add each course's Udemy link to `udemy`. Until a link is set, the button
-  points to the course on Thinkific (works while the Thinkific plan is active).
+  Courses are moving to Udemy. Add each course's Udemy link to `udemy`. Until a
+  link is set, the button points to the course on Thinkific.
 */
 export const COURSES = [
   {
@@ -77,7 +75,7 @@ export const COURSES = [
     level: 'Beginner',
     blurb:
       'Hands-on prompt injection and jailbreaking for people new to AI security. No coding or machine learning background needed.',
-    udemy: '',
+    udemy: 'https://www.udemy.com/course/prompt-injection-llm-hacking/',
     thinkific: `${THINKIFIC}/products/courses/prompt-hacking-for-llms-intro`,
   },
   {

@@ -31,7 +31,7 @@ To use the Services, you must be at least 16 years old (or the age of digital co
 Some Services require you to create an account. You agree to provide accurate, current, and complete information and to keep it up to date.
 
 ### 2.2 Account Security
-You are responsible for safeguarding your credentials and for all activity that occurs under your account. Notify us immediately at **lferrari@lufsec.com** if you suspect unauthorized access. We are not liable for losses caused by unauthorized use of your account.
+You are responsible for safeguarding your credentials and for all activity that occurs under your account. Notify us immediately at **info@lufsec.com** if you suspect unauthorized access. We are not liable for losses caused by unauthorized use of your account.
 
 ### 2.3 One Account Per User
 Accounts are personal to you. You may not share, transfer, sell, or allow others to use your account, and you may not create an account for anyone else without their permission.
@@ -60,7 +60,7 @@ Unless otherwise stated in a specific offer or required by law:
 - **Consulting and assessment engagements:** governed by the applicable Statement of Work or engagement letter. Deposits are generally non-refundable once work begins.
 - **Bundles, lifetime access, or promotional purchases:** may be non-refundable; terms will be stated at checkout.
 
-To request a refund, email **lferrari@lufsec.com** with your order number.
+To request a refund, email **info@lufsec.com** with your order number.
 
 ---
 
@@ -153,7 +153,7 @@ If you believe material on the Site infringes your copyright, send a written not
 5. A statement that you have a good-faith belief the use is not authorized;
 6. A statement, under penalty of perjury, that the information is accurate and that you are authorized to act on behalf of the copyright owner.
 
-Send notices to: **lferrari@lufsec.com** (Subject: DMCA Notice).
+Send notices to: **info@lufsec.com** (Subject: DMCA Notice).
 
 ---
 
@@ -209,7 +209,7 @@ You may stop using the Services and close your account at any time. We may suspe
 These Terms are governed by the laws of the State of Arizona, USA, without regard to its conflict-of-laws rules. The United Nations Convention on Contracts for the International Sale of Goods does not apply.
 
 ### 17.2 Informal Resolution
-Before filing a formal claim, you agree to contact us at **lferrari@lufsec.com** and attempt to resolve the dispute informally for at least 30 days.
+Before filing a formal claim, you agree to contact us at **info@lufsec.com** and attempt to resolve the dispute informally for at least 30 days.
 
 ### 17.3 Binding Arbitration
 If informal resolution fails, any dispute arising out of or relating to these Terms or the Services will be resolved by binding arbitration administered by the American Arbitration Association (AAA) under its Commercial Arbitration Rules (or Consumer Arbitration Rules, if applicable). The arbitration will take place in Maricopa County, Arizona, in English, before a single arbitrator. Judgment on the award may be entered in any court of competent jurisdiction.
@@ -221,7 +221,7 @@ If informal resolution fails, any dispute arising out of or relating to these Te
 Either party may seek injunctive or equitable relief in court for intellectual property infringement, misuse of confidential information, or violations of Section 6 (Ethical Use). Small-claims court is also available for qualifying disputes.
 
 ### 17.6 Opt-Out
-You may opt out of arbitration and the class-action waiver by sending written notice to **lferrari@lufsec.com** within 30 days of first accepting these Terms, stating your name, email, and that you opt out.
+You may opt out of arbitration and the class-action waiver by sending written notice to **info@lufsec.com** within 30 days of first accepting these Terms, stating your name, email, and that you opt out.
 
 ---
 
@@ -244,7 +244,7 @@ We may update these Terms from time to time. When we do, we will revise the "Las
 - **No Waiver.** Our failure to enforce any right or provision is not a waiver of that right or provision.
 - **Assignment.** You may not assign or transfer these Terms without our prior written consent. We may assign these Terms in connection with a merger, acquisition, or sale of assets.
 - **Force Majeure.** We are not liable for any delay or failure caused by circumstances beyond our reasonable control, including natural disasters, war, terrorism, labor disputes, internet or utility outages, or governmental actions.
-- **Notices.** We may give notice by email to your registered address or by posting on the Site. You may give notice to us by email to **lferrari@lufsec.com**.
+- **Notices.** We may give notice by email to your registered address or by posting on the Site. You may give notice to us by email to **info@lufsec.com**.
 - **Relationship.** Nothing in these Terms creates any partnership, joint venture, agency, or employment relationship.
 - **Headings.** Section headings are for convenience only and do not affect interpretation.
 
@@ -255,6 +255,5 @@ We may update these Terms from time to time. When we do, we will revise the "Las
 **LufSec LLC**
 Winter Garden, Florida, United States
 
-Email: lferrari@lufsec.com
-Phone: (407) 907-2732
+Email: info@lufsec.com
 Website: https://lufsec.com
