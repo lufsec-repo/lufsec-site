@@ -3,7 +3,7 @@
 import fallbackVideos from '../data/videos.json';
 import { YOUTUBE, BLOG_URL } from '../site';
 
-export type Video = { id: string; title: string; published: string };
+export type Video = { id: string; title: string; published: string; podcast?: boolean; episode?: string };
 export type Post = { title: string; link: string; date: string; description: string };
 
 const decode = (s: string) =>
@@ -44,14 +44,21 @@ export async function getVideos(): Promise<Video[]> {
     }
   }
   // Merge with the saved list so the podcast page has a full back catalog.
+  // Podcast flags from the saved list apply even when the feed supplies the video.
+  const saved = new Map((fallbackVideos as Video[]).map((v) => [v.id, v]));
+  videos = videos.map((v) => {
+    const s = saved.get(v.id);
+    return s ? { ...v, podcast: s.podcast, episode: s.episode } : v;
+  });
   const seen = new Set(videos.map((v) => v.id));
-  for (const v of fallbackVideos as Video[]) if (!seen.has(v.id)) videos.push(v);
+  for (const v of saved.values()) if (!seen.has(v.id)) videos.push(v);
   videos.sort((a, b) => b.published.localeCompare(a.published));
   videoCache = videos;
   return videos;
 }
 
-export const isPodcast = (v: Video) => /inside cyber minds/i.test(v.title);
+// An episode either says so in its title or is flagged `podcast: true` in src/data/videos.json.
+export const isPodcast = (v: Video) => v.podcast === true || /inside cyber minds/i.test(v.title);
 
 export async function getPosts(limit = 3): Promise<Post[]> {
   const xml = await fetchText(`${BLOG_URL}/rss.xml`);
