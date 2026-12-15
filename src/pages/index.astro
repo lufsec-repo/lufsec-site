@@ -6,7 +6,8 @@ import { getVideos, getPosts, isPodcast, fmtDate } from '../lib/feeds';
 import { YOUTUBE, PODCAST, COURSES, MENTORSHIP, SERVICES, BLOG_URL, STUDENT_LOGIN } from '../site';
 
 const videos = await getVideos();
-const [featured, ...rest] = videos.filter((v) => !isPodcast(v));
+// Latest videos include podcast episodes, newest first.
+const [featured, ...rest] = videos;
 const latest = rest.slice(0, 6);
 const episodes = videos.filter(isPodcast).slice(0, 3);
 const posts = await getPosts(3);
