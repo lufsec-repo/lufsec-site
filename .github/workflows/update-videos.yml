@@ -2,7 +2,7 @@ name: Update YouTube videos
 
 on:
   schedule:
-    - cron: '17 */4 * * *' # every 4 hours
+    - cron: '17 * * * *' # every hour
   workflow_dispatch:
 
 permissions:
@@ -22,6 +22,6 @@ jobs:
           if git diff --quiet; then exit 0; fi
           git config user.name "lufsec-bot"
           git config user.email "info@lufsec.com"
-          git add src/data/videos.json
-          git commit -m "Update YouTube videos"
+          git add src/data/videos.json src/data/posts.json
+          git commit -m "Update YouTube videos and blog posts"
           git push
