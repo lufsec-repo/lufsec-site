@@ -1,6 +1,7 @@
 // Build-time feeds: latest YouTube videos and blog posts.
 // Each deploy pulls fresh data; if a feed can't be reached, a saved list is used.
 import fallbackVideos from '../data/videos.json';
+import fallbackPosts from '../data/posts.json';
 import { YOUTUBE, BLOG_URL } from '../site';
 
 export type Video = { id: string; title: string; published: string; podcast?: boolean; episode?: string };
@@ -62,7 +63,7 @@ export const isPodcast = (v: Video) => v.podcast === true || /inside cyber minds
 
 export async function getPosts(limit = 3): Promise<Post[]> {
   const xml = await fetchText(`${BLOG_URL}/rss.xml`);
-  if (!xml) return [];
+  if (!xml) return (fallbackPosts as Post[]).slice(0, limit);
   return xml
     .split('<item>')
     .slice(1, limit + 1)
