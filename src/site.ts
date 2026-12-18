@@ -169,3 +169,23 @@ export const SERVICES = [
     blurb: 'Website and program privacy reviews against GDPR, CCPA, LGPD and similar laws.',
   },
 ];
+
+/*
+  HOLIDAY SALE
+  Turns on the Christmas theme (snow, festive banner) and adds the Udemy coupon
+  to every Udemy course link. Create the same coupon code on each Udemy course
+  first. Set `on: false` (or let `until` pass) to switch it all off.
+*/
+export const HOLIDAY = {
+  on: true,
+  until: '2027-01-02', // last day shown, Eastern time
+  code: 'XMAS50',
+  percent: 50,
+};
+
+export const holidayActive = (now = new Date()) =>
+  HOLIDAY.on && now <= new Date(`${HOLIDAY.until}T23:59:59-05:00`);
+
+// Udemy link with the holiday coupon applied while the sale is on.
+export const udemyLink = (url: string) =>
+  url && holidayActive() ? `${url}${url.includes('?') ? '&' : '?'}couponCode=${HOLIDAY.code}` : url;

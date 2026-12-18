@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { SITE, NAV, SOCIAL, YOUTUBE, STUDENT_LOGIN } from '../site';
+import { SITE, NAV, SOCIAL, YOUTUBE, STUDENT_LOGIN, HOLIDAY, holidayActive } from '../site';
+const xmas = holidayActive();
 
 interface Props { title?: string; description?: string; image?: string }
 const { title, description = SITE.description, image = SITE.ogImage } = Astro.props;
@@ -38,7 +39,21 @@ const year = new Date().getFullYear();
       gtag('config', gaId);
     </script>
   </head>
-  <body>
+  <body class={xmas ? 'xmas' : undefined} data-until={xmas ? HOLIDAY.until : undefined}>
+    {xmas && (
+      <>
+        <script is:inline>
+          (function(){var u=document.body.dataset.until;if(u&&new Date()>new Date(u+'T23:59:59-05:00'))document.body.classList.remove('xmas');})();
+        </script>
+        <div class="snow" aria-hidden="true"></div>
+        <div class="holiday-bar">
+          <div class="wrap holiday-inner">
+            <span class="holiday-text">🎄 <strong>Christmas sale:</strong> {HOLIDAY.percent}% off all my Udemy courses with code <code>{HOLIDAY.code}</code></span>
+            <a class="holiday-cta" href="/courses/">Get the deal</a>
+          </div>
+        </div>
+      </>
+    )}
     <a class="skip" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="wrap header-inner">
