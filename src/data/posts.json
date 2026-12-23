@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "title": "Is AI Helping Attackers or Defenders? 15 Interviews, One Clear Answer",
+    "link": "https://blog.lufsec.com/is-ai-helping-attackers-or-defenders-15-experts/",
+    "date": "Wed, 23 Dec 2026 04:00:00 GMT",
+    "description": "I asked the same question in 15 interviews at Black Hat and DEF CON 2026: is AI helping attackers or defenders more? See every vote, the best answers, and the rest of this month's LufSec videos."
+  },
+  {
+    "title": "AWS Built an AI to Investigate Hacks. Here's Its Blind Spot",
+    "link": "https://blog.lufsec.com/aws-ai-incident-investigator-blind-spot/",
+    "date": "Fri, 18 Dec 2026 15:45:00 GMT",
+    "description": "AWS now puts an AI agent on your security incidents, and its own response team open-sourced the one they run. What it gets right, the weakness nobody talked about (attackers write into the logs it reads), and a 5-point checklist."
+  },
+  {
+    "title": "One Email Hijacked Microsoft 365 Copilot. Here's How to Stop It Happening to Your AI",
+    "link": "https://blog.lufsec.com/echoleak-ai-assistant-prompt-injection-defense/",
+    "date": "Thu, 17 Dec 2026 17:20:00 GMT",
+    "description": "EchoLeak (CVE-2025-32711) let one email make Microsoft 365 Copilot leak data with zero clicks. I rebuilt the attack in a safe lab and fixed it three ways. Here's what every security team should do."
+  }
+]
