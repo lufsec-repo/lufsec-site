@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { getVideos, getPosts, isPodcast, fmtDate } from '../lib/feeds';
-import { YOUTUBE, PODCAST, COURSES, MENTORSHIP, SERVICES, BLOG_URL, STUDENT_LOGIN } from '../site';
+import { YOUTUBE, PODCAST, COURSES, MENTORSHIP, SERVICES, BLOG_URL, STUDENT_LOGIN, HOLIDAY, holidayActive, udemyLink } from '../site';
+const xmas = holidayActive();
 
 const videos = await getVideos();
 // Latest videos include podcast episodes, newest first.
@@ -18,6 +19,7 @@ const posts = await getPosts(3);
       <div>
         <p class="eyebrow">Cybersecurity on YouTube · {YOUTUBE.subscribers} subscribers</p>
         <h1>A CISO who knows how to hack.</h1>
+        {xmas && <p class="holiday-pill">🎄 Christmas sale · {HOLIDAY.percent}% off my Udemy courses · code <code>{HOLIDAY.code}</code></p>}
         <p class="lede">Hacking demos, breach breakdowns and conversations with the people defending, and breaking, the internet. From Luciano Ferrari, 20+ years in security leadership and still hands-on.</p>
         <div class="hero-actions">
           <a class="btn btn-yt" href={YOUTUBE.subscribe}>
@@ -76,8 +78,9 @@ const posts = await getPosts(3);
     </div>
     <div class="grid grid-3">
       {COURSES.map((c) => (
-        <a class="course" href={c.udemy || c.thinkific}>
+        <a class="course" href={c.udemy ? udemyLink(c.udemy) : c.thinkific}>
           <span class="tag">{c.topic}</span>
+          {xmas && c.udemy && <span class="sale-badge">{HOLIDAY.percent}% OFF</span>}
           <h3>{c.title}</h3>
           <p>{c.blurb}</p>
           <span class="read-more">{c.udemy ? 'View on Udemy →' : 'View course →'}</span>
