@@ -25,11 +25,9 @@ async function fetchFeed() {
   return null;
 }
 
-const xml = await fetchFeed();
-if (!xml) {
-  console.log('Could not reach the YouTube feed. Leaving videos.json unchanged.');
-  process.exit(0);
-}
+// If YouTube is unreachable, keep the saved videos and still sync the blog posts below.
+const xml = (await fetchFeed()) ?? '';
+if (!xml) console.log('Could not reach the YouTube feed. Leaving videos.json unchanged.');
 
 const saved = JSON.parse(await readFile(FILE, 'utf8'));
 const byId = new Map(saved.map((v) => [v.id, v]));
@@ -57,4 +55,35 @@ if (out === (await readFile(FILE, 'utf8'))) {
 } else {
   await writeFile(FILE, out);
   console.log(`Updated videos.json (${added} new).`);
+}
+
+// Also save the newest blog posts, so a new post on blog.lufsec.com changes a file,
+// gets committed, and makes Cloudflare Pages rebuild the home page.
+const POSTS_FILE = new URL('../src/data/posts.json', import.meta.url);
+let rss = null;
+try {
+  const res = await fetch('https://blog.lufsec.com/rss.xml');
+  if (res.ok) rss = await res.text();
+} catch (e) {
+  console.log(`Blog feed error: ${e.message}`);
+}
+if (!rss) {
+  console.log('Could not reach the blog feed. Leaving posts.json unchanged.');
+} else {
+  const posts = rss
+    .split('<item>')
+    .slice(1, 4)
+    .map((item) => ({
+      title: decode(item.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? ''),
+      link: decode(item.match(/<link>([\s\S]*?)<\/link>/)?.[1] ?? ''),
+      date: item.match(/<pubDate>([^<]+)<\/pubDate>/)?.[1] ?? '',
+      description: decode(item.match(/<description>([\s\S]*?)<\/description>/)?.[1] ?? ''),
+    }))
+    .filter((p) => p.title && p.link);
+  const postsOut = JSON.stringify(posts, null, 2) + '\n';
+  const before = await readFile(POSTS_FILE, 'utf8').catch(() => '');
+  if (posts.length && postsOut !== before) {
+    await writeFile(POSTS_FILE, postsOut);
+    console.log('Updated posts.json.');
+  }
 }
