@@ -31,6 +31,8 @@ const year = new Date().getFullYear();
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageURL} />
     <meta name="twitter:card" content="summary_large_image" />
+    {/* impact.com ownership check. It asks for "value", not "content", so it is output as raw HTML. */}
+    {path === '/' && <Fragment set:html={"<meta name='impact-site-verification' value='9c91e997-2236-4352-bb1a-513fce8718f5'>"} />}
     <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>
     <script is:inline define:vars={{ gaId: SITE.gaId }}>
       window.dataLayer = window.dataLayer || [];
