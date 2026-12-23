@@ -25,11 +25,9 @@ async function fetchFeed() {
   return null;
 }
 
-const xml = await fetchFeed();
-if (!xml) {
-  console.log('Could not reach the YouTube feed. Leaving videos.json unchanged.');
-  process.exit(0);
-}
+// If YouTube is unreachable, keep the saved videos and still sync the blog posts below.
+const xml = (await fetchFeed()) ?? '';
+if (!xml) console.log('Could not reach the YouTube feed. Leaving videos.json unchanged.');
 
 const saved = JSON.parse(await readFile(FILE, 'utf8'));
 const byId = new Map(saved.map((v) => [v.id, v]));
