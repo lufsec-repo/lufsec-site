@@ -172,16 +172,26 @@ export const SERVICES = [
 
 /*
   HOLIDAY SALE
-  Turns on the Christmas theme (snow, festive banner) and adds the Udemy coupon
-  to every Udemy course link. Create the same coupon code on each Udemy course
-  first. Set `on: false` (or let `until` pass) to switch it all off.
+  Turns on the seasonal theme and adds the Udemy coupon to every Udemy course
+  link. Create the same coupon code on each Udemy course first, and check that
+  it lasts until `until` there too (Udemy custom-price coupons run 31 days).
+  Set `on: false` (or let `until` pass) to switch it all off.
+  `theme` picks the look: 'newyear' (gold, confetti, fireworks) or 'xmas' (snow).
 */
+const THEMES = {
+  xmas: { name: 'Christmas sale', icon: '🎄', noteIcon: '🎁' },
+  newyear: { name: 'New Year sale', icon: '🎆', noteIcon: '🥂' },
+};
+
 export const HOLIDAY = {
   on: true,
-  until: '2027-01-02', // last day shown, Eastern time
+  theme: 'newyear' as keyof typeof THEMES,
+  until: '2027-01-18', // last day shown, Eastern time
   code: 'XMAS50',
   percent: 50,
 };
+
+export const HOLIDAY_THEME = THEMES[HOLIDAY.theme];
 
 export const holidayActive = (now = new Date()) =>
   HOLIDAY.on && now <= new Date(`${HOLIDAY.until}T23:59:59-05:00`);
