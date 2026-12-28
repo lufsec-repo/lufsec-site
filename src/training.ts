@@ -117,7 +117,7 @@ export const TRAINING: Training[] = [
     level: 'Basic',
     free: true,
     summary:
-      'A free one-page guide to testing AI apps for prompt injection: five attack classes with example prompts, plus mitigations and a responsible testing checklist.',
+      'A free four-page guide to testing AI apps for prompt injection: five attack classes with example prompts, plus mitigations and a responsible testing checklist.',
     outcomes: [
       'Recognize the five major prompt injection attack classes',
       'Test LLM apps with ready-to-use prompts',
