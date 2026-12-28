@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { TRAINING, type Training } from '../../training';
+import { udemyLink } from '../../site';
+
+export function getStaticPaths() {
+  return TRAINING.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Training };
+const link = t.udemy ? udemyLink(t.udemy) : t.href;
+const cta = t.udemy ? 'Enroll on Udemy' : t.cta;
+const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
+---
+<Base title={t.title} description={t.summary}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">{t.free ? 'Free' : 'Course'} · {t.level} · Online, self-paced</p>
+      <h1>{t.title}</h1>
+      <p class="lede">{t.summary}</p>
+      <p class="training-cta"><a class="btn" href={link}>{cta}</a></p>
+    </div>
+  </section>
+
+  <section class="wrap section prose">
+    <h2>What you'll learn</h2>
+    <ul>{t.outcomes.map((o) => <li>{o}</li>)}</ul>
+    <h2>Who it's for</h2>
+    <p>{t.who}</p>
+  </section>
+
+  {t.forTeams && (
+    <section class="wrap section">
+      <div class="callout">
+        <div>
+          <p class="eyebrow">For small businesses</p>
+          <h3>AI Security Quick Audit: $497, fixed price</h3>
+          <p>Is your team using ChatGPT, Copilot or other AI tools? We review the tools, the data they can reach and who has access, then give you a one-page risk report and an AI use policy.</p>
+        </div>
+        <a class="btn" href="/contact/">Ask about the audit</a>
+      </div>
+    </section>
+  )}
+
+  <section class="band">
+    <div class="wrap section">
+      <div class="section-head">
+        <h2 class="section-title">More from LufSec</h2>
+        <a class="link-more" href="/courses/">All courses →</a>
+      </div>
+      <div class="grid grid-3">
+        {others.map((o) => (
+          <a class="course" href={`/training/${o.slug}/`}>
+            <span class="tag">{o.free ? 'Free' : o.level}</span>
+            <h3>{o.title}</h3>
+            <p>{o.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Newsletter source={`training/${t.slug}`} />
+</Base>
+
+<style>
+  .training-cta { margin-top: 28px; }
+</style>
