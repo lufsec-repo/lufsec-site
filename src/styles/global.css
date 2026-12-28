@@ -215,6 +215,10 @@ a.course:hover h3, a.post:hover h3 { color: var(--accent); }
 .course p, .service p, .post p { color: var(--muted); margin: 0; flex: 1; }
 .course .btn { align-self: flex-start; margin-top: 6px; padding: 14px 20px; }
 .service { border-top-color: var(--accent); }
+.service-group { margin-bottom: 56px; scroll-margin-top: 100px; }
+.service-group .section-title { margin: 0; }
+.service-group .grid { margin-top: 24px; }
+@media (min-width: 800px) { .service-group .grid-2 { grid-template-columns: 1fr 1fr; } }
 
 .callout { display: flex; justify-content: space-between; align-items: center; gap: 28px; margin-top: 32px; padding: 30px; background: linear-gradient(135deg, rgba(0,194,255,.14), rgba(0,194,255,.03)); border: 1px solid rgba(0,194,255,.35); border-radius: var(--radius); flex-wrap: wrap; }
 .callout h3 { font: 700 1.4rem var(--head); margin: 0 0 8px; }
