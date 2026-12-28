@@ -6,6 +6,6 @@ export default defineConfig({
   site: 'https://www.lufsec.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/download/') })],
   markdown: { shikiConfig: { theme: 'github-dark' } },
 });

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
+import DownloadForm from '../../components/DownloadForm.astro';
 import { TRAINING, type Training } from '../../training';
 import { udemyLink } from '../../site';
 
@@ -18,7 +19,9 @@ const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
       <p class="eyebrow">{t.free ? 'Free' : 'Course'} · {t.level} · Online, self-paced</p>
       <h1>{t.title}</h1>
       <p class="lede">{t.summary}</p>
-      <p class="training-cta"><a class="btn" href={link}>{cta}</a></p>
+      {t.download
+        ? <DownloadForm source={`training/${t.slug}`} next={t.download} cta={t.cta} />
+        : <p class="training-cta"><a class="btn" href={link}>{cta}</a></p>}
     </div>
   </section>
 
@@ -60,7 +63,7 @@ const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
     </div>
   </section>
 
-  <Newsletter source={`training/${t.slug}`} />
+  {!t.download && <Newsletter source={`training/${t.slug}`} />}
 </Base>
 
 <style>

@@ -1,0 +1,30 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { CHEAT_SHEET_PDF, udemyLink } from '../../../site';
+import { TRAINING } from '../../../training';
+const course = TRAINING.find((t) => t.slug === 'prompt-hacking-for-llms-intro')!;
+---
+<Base title="Your LLM Prompt Injection Cheat Sheet" description="Download the LufSec LLM prompt injection cheat sheet." noindex>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Your cheat sheet is ready</p>
+      <h1>LLM Prompt Injection Cheat Sheet</h1>
+      <p class="lede">One page: five attack classes with example prompts, mitigations and a responsible testing checklist.</p>
+      <p class="dl"><a class="btn" href={CHEAT_SHEET_PDF} download>Download the PDF</a></p>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="callout">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h3>Now try the attacks yourself</h3>
+        <p>{course.summary} {course.who}</p>
+      </div>
+      <a class="btn" href={udemyLink(course.udemy!)}>See the course on Udemy</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dl { margin-top: 28px; }
+</style>

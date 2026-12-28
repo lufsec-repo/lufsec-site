@@ -23,6 +23,10 @@
 /products/digital_downloads/llm-security-cheat-sheet     /training/llm-security-cheat-sheet/       301
 /products/digital_downloads/cyber-security-career-guide  /training/cyber-security-career-guide/    301
 
+# Links inside the cheat sheet follow-up emails in Kit
+/products/3869028/view            /training/llm-security-cheat-sheet/download/  301
+/enroll/3577077                   /training/prompt-hacking-for-llms-intro/      301
+
 # Students, purchases and downloads -> Thinkific school (temporary)
 /users/*                          https://lufsec.thinkific.com/users/:splat                    302
 /courses/take/*                   https://lufsec.thinkific.com/courses/take/:splat             302
