@@ -260,7 +260,7 @@ button.btn { cursor: pointer; }
 .legal hr { margin: 2em 0; }
 .lede a { color: var(--accent); }
 
-/* Christmas sale theme (on while HOLIDAY is active in site.ts) */
+/* Holiday sale (on while HOLIDAY is active in site.ts). Base colors are Christmas; New Year overrides are below. */
 .holiday-bar { background: linear-gradient(90deg, #b3121f, #c8102e 50%, #0f7a3a); color: #fff; font-size: 15px; position: relative; z-index: 21; }
 .holiday-inner { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; padding-top: 9px; padding-bottom: 9px; text-align: center; }
 .holiday-bar code, .holiday-pill code, .holiday-note code { font-family: var(--mono); font-weight: 700; background: rgba(255,255,255,.16); border: 1px dashed rgba(255,255,255,.7); padding: 1px 8px; border-radius: 3px; color: #fff; }
@@ -281,4 +281,27 @@ button.btn { cursor: pointer; }
   background-size: 400px 300px; opacity: .55; animation: snowfall 14s linear infinite; }
 @keyframes snowfall { from { background-position: 0 -300px; } to { background-position: 60px 300px; } }
 @media (prefers-reduced-motion: reduce) { .xmas .snow { animation: none; } }
-body:not(.xmas) .holiday-bar, body:not(.xmas) .holiday-pill, body:not(.xmas) .holiday-note, body:not(.xmas) .sale-badge { display: none; }
+body:not(.on-sale) .holiday-bar, body:not(.on-sale) .holiday-pill, body:not(.on-sale) .holiday-note, body:not(.on-sale) .sale-badge { display: none; }
+
+/* New Year theme: midnight blue and gold, falling confetti, fireworks */
+.newyear .holiday-bar { background: linear-gradient(90deg, #0b1437, #1b2a6b 50%, #0b1437); border-bottom: 1px solid #f5c542; }
+.newyear .holiday-bar strong { color: #ffd966; }
+.newyear .holiday-cta { background: #f5c542; border-color: #f5c542; color: #080708; }
+.newyear .holiday-cta:hover { background: #fff; border-color: #fff; color: #080708; }
+.newyear .site-header { border-bottom: 3px solid transparent; border-image: linear-gradient(90deg, #8a6a14, #ffe08a 25%, #f5c542 50%, #ffe08a 75%, #8a6a14) 1; }
+.newyear .holiday-pill { background: rgba(245,197,66,.14); border-color: #f5c542; }
+.newyear .holiday-note { border-left-color: #f5c542; }
+.newyear .sale-badge { background: #f5c542; color: #080708; }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; display: none; overflow: hidden; }
+.newyear .confetti { display: block; }
+.confetti::before { content: ''; position: absolute; inset: -480px 0 0; opacity: .5; animation: confetti-fall 18s linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='480'%3E%3Cg fill='%23f5c542'%3E%3Crect x='30' y='40' width='9' height='4' transform='rotate(25 34 42)'/%3E%3Crect x='250' y='130' width='9' height='4' transform='rotate(-40 254 132)'/%3E%3Crect x='120' y='330' width='9' height='4' transform='rotate(70 124 332)'/%3E%3Crect x='370' y='410' width='9' height='4' transform='rotate(15 374 412)'/%3E%3C/g%3E%3Cg fill='%2300c2ff'%3E%3Crect x='330' y='60' width='8' height='4' transform='rotate(50 334 62)'/%3E%3Crect x='70' y='210' width='8' height='4' transform='rotate(-20 74 212)'/%3E%3Ccircle cx='230' cy='430' r='2.5'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='160' cy='90' r='2'/%3E%3Ccircle cx='300' cy='270' r='2.5'/%3E%3Crect x='20' y='420' width='8' height='3' transform='rotate(-55 24 422)'/%3E%3C/g%3E%3C/svg%3E"); }
+@keyframes confetti-fall { to { transform: translateY(480px); } }
+.confetti i { position: absolute; width: 220px; height: 220px; opacity: 0; color: #f5c542; animation: firework 9s ease-out infinite;
+  background: repeating-conic-gradient(currentColor 0 2deg, transparent 2deg 20deg);
+  -webkit-mask: radial-gradient(circle, transparent 38%, #000 42% 62%, transparent 70%); mask: radial-gradient(circle, transparent 38%, #000 42% 62%, transparent 70%); }
+.confetti i:nth-child(1) { left: 3%; top: 16%; }
+.confetti i:nth-child(2) { right: 4%; top: 12%; color: #00c2ff; animation-delay: 3s; }
+.confetti i:nth-child(3) { left: 44%; top: 10%; color: #fff; animation-delay: 6s; }
+@keyframes firework { 0% { transform: scale(.05); opacity: 0; } 3% { opacity: .55; } 18%, 100% { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .confetti::before { animation: none; } .confetti i { display: none; } }
