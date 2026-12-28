@@ -138,37 +138,119 @@ export const FREE = [
   },
 ];
 
-export const SERVICES = [
+/*
+  SERVICES
+  Grouped as shown on /consulting/. Services with `featured: true` are also
+  listed on the home page.
+*/
+interface Service {
+  title: string;
+  blurb: string;
+  featured?: boolean;
+}
+
+export const SERVICE_GROUPS: { id: string; title: string; intro: string; services: Service[] }[] = [
   {
-    title: 'Fractional CISO',
-    blurb:
-      'Security leadership without a full-time hire: strategy, roadmap, board reporting and building the program your stage needs.',
+    id: 'compliance',
+    title: 'Leadership, compliance & privacy',
+    intro: 'Build the program, pass the audit and meet privacy law.',
+    services: [
+      {
+        title: 'Fractional CISO',
+        featured: true,
+        blurb:
+          'Security leadership without a full-time hire: strategy, roadmap, board reporting and building the program your stage needs.',
+      },
+      {
+        title: 'Compliance programs',
+        featured: true,
+        blurb:
+          'SOC 2, ISO 27001 and PCI DSS readiness and audit support from someone who has led those audits, including a zero-finding SOC 2.',
+      },
+      {
+        title: 'Privacy: LGPD, GDPR & CCPA',
+        featured: true,
+        blurb:
+          "Website and program privacy reviews against Brazil's LGPD, Europe's GDPR, California's CCPA and similar laws, with a clear list of gaps to close.",
+      },
+    ],
   },
   {
-    title: 'Compliance programs',
-    blurb:
-      'SOC 2, ISO 27001 and PCI DSS readiness and audit support from someone who has led those audits, including a zero-finding SOC 2.',
+    id: 'testing',
+    title: 'Penetration testing & assessments',
+    intro: 'Find the weaknesses before an attacker does.',
+    services: [
+      {
+        title: 'Penetration testing',
+        featured: true,
+        blurb:
+          'Network and web testing by a CISO who still hacks. We exploit what we find to show real impact, then write it up for engineers and executives.',
+      },
+      {
+        title: 'Vulnerability assessment',
+        featured: true,
+        blurb:
+          'A broad check of your systems for known vulnerabilities and misconfigurations, with findings validated and ranked by risk so you know what to fix first.',
+      },
+      {
+        title: 'PCI segmentation testing',
+        blurb:
+          'Testing that confirms your cardholder data environment is really isolated from the rest of your network, documented for your PCI DSS assessment.',
+      },
+    ],
   },
   {
-    title: 'Penetration testing & PCI segmentation testing',
-    blurb:
-      'Network, web and PCI segmentation testing by a CISO who still hacks, with findings written for engineers and executives.',
+    id: 'operations',
+    title: 'Security operations & defense',
+    intro: 'Keep risk down between audits and tests.',
+    services: [
+      {
+        title: 'Vulnerability management',
+        featured: true,
+        blurb:
+          'An ongoing program, not a one-time scan: asset coverage, risk-based priorities, fix deadlines, retesting and reporting leadership can follow.',
+      },
+      {
+        title: 'Security operations',
+        featured: true,
+        blurb:
+          'Build or improve how your team detects and responds: logging, alert tuning, detection coverage, playbooks and incident response.',
+      },
+      {
+        title: 'Dark web monitoring',
+        featured: true,
+        blurb:
+          'Watch for leaked credentials, exposed company data and mentions of your brand, with guidance on what to do when something turns up.',
+      },
+      {
+        title: 'Tabletop exercises',
+        blurb:
+          'Realistic incident scenarios for IT and leadership teams, from ransomware to AI-driven breaches, with a clear after-action report.',
+      },
+    ],
   },
   {
-    title: 'AI security assessments',
-    blurb:
-      'Red teaming for LLM apps and AI agents: prompt injection, tool abuse, data leakage and guardrail testing.',
-  },
-  {
-    title: 'Tabletop exercises',
-    blurb:
-      'Realistic incident scenarios for IT and leadership teams, from ransomware to AI-driven breaches, with a clear after-action report.',
-  },
-  {
-    title: 'Privacy assessments',
-    blurb: 'Website and program privacy reviews against GDPR, CCPA, LGPD and similar laws.',
+    id: 'ai',
+    title: 'AI security',
+    intro: 'Secure the AI you build, and put AI to work for your security team.',
+    services: [
+      {
+        title: 'AI for security teams',
+        featured: true,
+        blurb:
+          'We help your security team use AI for defense and offense: faster alert triage, investigation and reporting for defenders, and AI-assisted recon and testing for red teams. Hands-on, with guardrails for your data.',
+      },
+      {
+        title: 'AI security assessments',
+        featured: true,
+        blurb:
+          'Red teaming for LLM apps and AI agents: prompt injection, tool abuse, data leakage and guardrail testing.',
+      },
+    ],
   },
 ];
+
+export const FEATURED_SERVICES = SERVICE_GROUPS.flatMap((g) => g.services).filter((s) => s.featured);
 
 /*
   HOLIDAY SALE

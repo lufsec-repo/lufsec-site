@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { getVideos, getPosts, isPodcast, fmtDate } from '../lib/feeds';
-import { YOUTUBE, PODCAST, COURSES, MENTORSHIP, SERVICES, BLOG_URL, STUDENT_LOGIN, HOLIDAY, HOLIDAY_THEME, holidayActive, udemyLink } from '../site';
+import { YOUTUBE, PODCAST, COURSES, MENTORSHIP, FEATURED_SERVICES, BLOG_URL, STUDENT_LOGIN, HOLIDAY, HOLIDAY_THEME, holidayActive, udemyLink } from '../site';
 const sale = holidayActive();
 
 const videos = await getVideos();
@@ -122,11 +122,11 @@ const posts = await getPosts(3);
       <div>
         <p class="eyebrow">Work with LufSec</p>
         <h2 class="section-title">Security leadership from someone who still hacks</h2>
-        <p class="sub-left">Fractional CISO, compliance programs, penetration testing, AI security assessments and tabletop exercises.</p>
+        <p class="sub-left">Compliance and privacy, penetration testing, security operations, and helping your security team use AI for defense and offense.</p>
         <a class="btn" href="/consulting/">See services</a>
       </div>
       <ul class="checks">
-        {SERVICES.slice(0, 5).map((s) => <li><span class="dot" aria-hidden="true">✓</span>{s.title}</li>)}
+        {FEATURED_SERVICES.map((s) => <li><span class="dot" aria-hidden="true">✓</span>{s.title}</li>)}
       </ul>
     </div>
   </section>

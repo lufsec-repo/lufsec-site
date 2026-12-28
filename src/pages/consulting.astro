@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SERVICES } from '../site';
+import { SERVICE_GROUPS } from '../site';
 ---
-<Base title="Cybersecurity Consulting" description="LufSec consulting: fractional CISO, SOC 2 / ISO 27001 / PCI DSS programs, penetration and PCI segmentation testing, AI security assessments and tabletop exercises.">
+<Base title="Cybersecurity Consulting" description="LufSec consulting: fractional CISO, compliance, LGPD and GDPR privacy, penetration testing, vulnerability management, security operations and AI security.">
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow">Work with LufSec</p>
@@ -14,16 +14,22 @@ import { SERVICES } from '../site';
     </div>
   </section>
 
-  <section class="wrap section">
-    <div class="grid grid-3">
-      {SERVICES.map((s) => (
-        <article class="service">
-          <h3>{s.title}</h3>
-          <p>{s.blurb}</p>
-        </article>
-      ))}
-    </div>
-  </section>
+  <div class="wrap section">
+    {SERVICE_GROUPS.map((g) => (
+      <section class="service-group" id={g.id} aria-labelledby={`${g.id}-title`}>
+        <h2 class="section-title" id={`${g.id}-title`}>{g.title}</h2>
+        <p class="sub-left">{g.intro}</p>
+        <div class:list={['grid', 'grid-3', { 'grid-2': g.services.length % 3 !== 0 }]}>
+          {g.services.map((s) => (
+            <article class="service">
+              <h3>{s.title}</h3>
+              <p>{s.blurb}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 
   <section class="band">
     <div class="wrap section">
