@@ -13,6 +13,16 @@
 /blog                             https://blog.lufsec.com/  301
 /blog/*                           https://blog.lufsec.com/  301
 
+# Course links used by outside training catalogs -> our own course pages.
+# These must stay above the /products/* rule: the first match wins.
+/products/courses/iot-hacking                            /training/iot-hacking/                    301
+/products/courses/car-hacking                            /training/car-hacking/                    301
+/products/courses/prompt-hacking-for-llms-intro          /training/prompt-hacking-for-llms-intro/  301
+/products/courses/intro-iot-hacking                      /training/intro-iot-hacking/              301
+/products/courses/security-awareness-training            /training/security-awareness-training/    301
+/products/digital_downloads/llm-security-cheat-sheet     /training/llm-security-cheat-sheet/       301
+/products/digital_downloads/cyber-security-career-guide  /training/cyber-security-career-guide/    301
+
 # Students, purchases and downloads -> Thinkific school (temporary)
 /users/*                          https://lufsec.thinkific.com/users/:splat                    302
 /courses/take/*                   https://lufsec.thinkific.com/courses/take/:splat             302

@@ -1,9 +1,11 @@
 ---
 import { KIT } from '../site';
-interface Props { heading?: string; text?: string }
+// `source` is saved on the Kit subscriber (custom field "Signup page").
+interface Props { heading?: string; text?: string; source?: string }
 const {
   heading = 'Get the weekly breakdown',
   text = 'New videos, hacking demos and what each breach means for defenders. One email a week. Unsubscribe anytime.',
+  source,
 } = Astro.props;
 ---
 <section class="newsletter">
@@ -13,6 +15,7 @@ const {
       <p>{text}</p>
     </div>
     <form class="inline-form" action={`https://app.kit.com/forms/${KIT.newsletterFormId}/subscriptions`} method="post">
+      {source && <input type="hidden" name="fields[signup_page]" value={source} />}
       <label class="sr" for="nl-name">First name</label>
       <input id="nl-name" name="fields[first_name]" type="text" placeholder="First name" autocomplete="given-name" />
       <label class="sr" for="nl-email">Email</label>
