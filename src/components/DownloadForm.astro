@@ -1,0 +1,47 @@
+---
+import { KIT } from '../site';
+// Email signup that opens a download page. `source` is saved on the Kit
+// subscriber (custom field "Signup page"); a Kit automation can start from it.
+// Without JavaScript the form posts to Kit and shows Kit's own success page.
+interface Props { source: string; next: string; cta: string }
+const { source, next, cta } = Astro.props;
+---
+<form class="inline-form download-form" action={`https://app.kit.com/forms/${KIT.newsletterFormId}/subscriptions`} method="post" data-next={next}>
+  <input type="hidden" name="fields[signup_page]" value={source} />
+  <label class="sr" for="dl-name">First name</label>
+  <input id="dl-name" name="fields[first_name]" type="text" placeholder="First name" autocomplete="given-name" />
+  <label class="sr" for="dl-email">Email</label>
+  <input id="dl-email" name="email_address" type="email" placeholder="Email address" required autocomplete="email" />
+  <button class="btn" type="submit">{cta}</button>
+</form>
+<p class="download-note">You'll also get LufSec emails on AI security. Unsubscribe anytime.</p>
+<p class="download-note" role="alert" data-download-error hidden>That didn't go through. Check your connection and try again.</p>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.download-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = form.querySelector('button')!;
+      const error = document.querySelector<HTMLElement>('[data-download-error]')!;
+      button.disabled = true;
+      error.hidden = true;
+      try {
+        // no-cors: Kit gets the signup, but its reply can't be read here.
+        await fetch(form.action, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
+        });
+        window.location.href = form.dataset.next!;
+      } catch {
+        error.hidden = false;
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+
+<style>
+  .download-form { margin-top: 28px; max-width: 720px; }
+  .download-note { margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
+</style>

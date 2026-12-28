@@ -58,6 +58,9 @@ export const KIT = {
   contactFormId: '3857279', // "Dark Theme Form" in Kit (fields: first_name, company, contact_message)
 };
 
+// The PDF behind the cheat sheet signup. Lives in public/downloads/.
+export const CHEAT_SHEET_PDF = '/downloads/llm-prompt-injection-cheat-sheet.pdf';
+
 export const CONTACT = {
   email: 'info@lufsec.com',
   location: 'Winter Garden, Florida',
@@ -108,8 +111,8 @@ export const MENTORSHIP = {
 export const FREE = [
   {
     title: 'LLM Prompt Injection Cheat Sheet',
-    blurb: 'The prompt-injection and AI-agent attacks every defender should know, on one page.',
-    href: `${THINKIFIC}/products/digital_downloads/llm-security-cheat-sheet`,
+    blurb: 'The prompt-injection and AI-agent attacks every defender should know, and how to stop them.',
+    href: '/training/llm-security-cheat-sheet/', // signup form, then /download/
     cta: 'Get the cheat sheet',
   },
   {

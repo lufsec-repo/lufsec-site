@@ -15,6 +15,7 @@ export interface Training {
   href: string; // used until `udemy` is set
   cta: string;
   forTeams?: boolean; // show the small-business offer
+  download?: string; // ask for an email first, then open this page
 }
 
 const course = (topic: string) => COURSES.find((c) => c.topic === topic)!;
@@ -116,7 +117,7 @@ export const TRAINING: Training[] = [
     level: 'Basic',
     free: true,
     summary:
-      'A free one-page guide to testing AI apps for prompt injection: five attack classes with example prompts, plus mitigations and a responsible testing checklist.',
+      'A free four-page guide to testing AI apps for prompt injection: five attack classes with example prompts, plus mitigations and a responsible testing checklist.',
     outcomes: [
       'Recognize the five major prompt injection attack classes',
       'Test LLM apps with ready-to-use prompts',
@@ -126,6 +127,7 @@ export const TRAINING: Training[] = [
     who: 'Security engineers, penetration testers and developers.',
     href: free('LLM Prompt Injection Cheat Sheet').href,
     cta: 'Get the free cheat sheet',
+    download: '/training/llm-security-cheat-sheet/download/',
   },
   {
     slug: 'cyber-security-career-guide',
