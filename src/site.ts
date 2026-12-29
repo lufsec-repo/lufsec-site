@@ -61,6 +61,11 @@ export const KIT = {
 // The PDF behind the cheat sheet signup. Lives in public/downloads/.
 export const CHEAT_SHEET_PDF = '/downloads/llm-prompt-injection-cheat-sheet.pdf';
 
+// Free training hosted here instead of Thinkific. Each one stays on Thinkific
+// until its value is set, then its cards and training page switch over.
+export const CAREER_GUIDE_PDF = ''; // e.g. '/downloads/cyber-security-career-guide.pdf'
+export const AWARENESS_VIDEO = ''; // YouTube video ID (unlisted is fine)
+
 export const CONTACT = {
   email: 'info@lufsec.com',
   location: 'Winter Garden, Florida',
@@ -118,7 +123,9 @@ export const FREE = [
   {
     title: 'Starting Your Cyber Security Career Guide',
     blurb: 'The roles, skills, certifications and the shortest route into the industry.',
-    href: `${THINKIFIC}/products/digital_downloads/cyber-security-career-guide`,
+    href: CAREER_GUIDE_PDF
+      ? '/training/cyber-security-career-guide/' // signup form, then /download/
+      : `${THINKIFIC}/products/digital_downloads/cyber-security-career-guide`,
     cta: 'Get the guide',
   },
   {
@@ -130,7 +137,9 @@ export const FREE = [
   {
     title: 'Security Awareness Training for Corporate Users',
     blurb: 'Practical security awareness for teams, from phishing to passwords.',
-    href: `${THINKIFIC}/products/courses/security-awareness-training`,
+    href: AWARENESS_VIDEO
+      ? '/training/security-awareness-training/'
+      : `${THINKIFIC}/products/courses/security-awareness-training`,
     cta: 'Start free',
   },
   {
