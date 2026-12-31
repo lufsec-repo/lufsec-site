@@ -16,6 +16,10 @@ const { source, next, cta } = Astro.props;
 </form>
 <p class="download-note">You'll also get LufSec emails on AI security. Unsubscribe anytime.</p>
 <p class="download-note" role="alert" data-download-error hidden>That didn't go through. Check your connection and try again.</p>
+<div class="download-check" role="status" data-download-check hidden>
+  <p><strong>One more step.</strong> Our email service needs to check that you're not a bot before it can sign you up.</p>
+  <p><a class="btn" target="_blank" rel="noopener" data-check-link>Finish signing up</a> <a href={next}>Go to your download</a></p>
+</div>
 
 <script>
   document.querySelectorAll<HTMLFormElement>('.download-form').forEach((form) => {
@@ -23,15 +27,27 @@ const { source, next, cta } = Astro.props;
       e.preventDefault();
       const button = form.querySelector('button')!;
       const error = document.querySelector<HTMLElement>('[data-download-error]')!;
+      const check = document.querySelector<HTMLElement>('[data-download-check]')!;
       button.disabled = true;
       error.hidden = true;
+      check.hidden = true;
       try {
-        // no-cors: Kit gets the signup, but its reply can't be read here.
-        await fetch(form.action, {
+        const res = await fetch(form.action, {
           method: 'POST',
-          mode: 'no-cors',
+          headers: { Accept: 'application/json' },
           body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
         });
+        const reply = await res.json().catch(() => ({}));
+        if (!res.ok || reply.status === 'failed') throw new Error('Signup failed');
+        // Kit holds signups that look automated until the visitor passes its check.
+        // They aren't subscribed until then, so don't move on to the download yet.
+        if (reply.status === 'quarantined' && String(reply.url).startsWith('https://app.kit.com/')) {
+          check.querySelector<HTMLAnchorElement>('[data-check-link]')!.href = reply.url;
+          check.hidden = false;
+          check.scrollIntoView({ block: 'center' });
+          button.disabled = false;
+          return;
+        }
         window.location.href = form.dataset.next!;
       } catch {
         error.hidden = false;
@@ -43,5 +59,9 @@ const { source, next, cta } = Astro.props;
 
 <style>
   .download-form { margin-top: 28px; max-width: 720px; }
+  .download-check { margin-top: 20px; }
+  .download-check p { margin: 0 0 12px; }
+  .download-check .btn { margin-right: 16px; }
+  .download-check a:not(.btn) { display: inline-block; padding: 8px 0; }
   .download-note { margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
 </style>
