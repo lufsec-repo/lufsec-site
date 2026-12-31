@@ -1,7 +1,7 @@
 // Course pages at /training/<slug>/. Outside training catalogs link here (through
 // the old /products/... URLs in public/_redirects), so keep slugs and titles stable.
 // To move a course, set `udemy` (or change `href`): the catalog links keep working.
-import { AWARENESS_VIDEO, CAREER_GUIDE_PDF, COURSES, FREE } from './site';
+import { AWARENESS_VIDEO, CAREER_GUIDE_PDF, COURSES, FREE, INTRO_IOT_PLAYLIST } from './site';
 
 export interface Training {
   slug: string;
@@ -18,6 +18,7 @@ export interface Training {
   download?: string; // ask for an email first, then open this page
   pdf?: string; // file offered on /training/<slug>/download/
   video?: string; // YouTube video ID, played on the page instead of linking out
+  playlist?: string; // YouTube playlist ID, for a course with several lessons
 }
 
 const course = (topic: string) => COURSES.find((c) => c.topic === topic)!;
@@ -59,6 +60,7 @@ export const TRAINING: Training[] = [
     who: 'Beginners with a basic interest in cybersecurity.',
     href: free('Introduction to IoT Hacking').href,
     cta: 'Start the free course',
+    playlist: INTRO_IOT_PLAYLIST || undefined,
   },
   {
     slug: 'prompt-hacking-for-llms-intro',
