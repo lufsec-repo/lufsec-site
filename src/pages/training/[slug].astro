@@ -11,6 +11,9 @@ export function getStaticPaths() {
 const { t } = Astro.props as { t: Training };
 const link = t.udemy ? udemyLink(t.udemy) : t.href;
 const cta = t.udemy ? 'Enroll on Udemy' : t.cta;
+const player = t.playlist ? `videoseries?list=${t.playlist}&rel=0` : t.video ? `${t.video}?rel=0` : '';
+// No home yet: the link would point back to this page, so offer the waitlist.
+const waitlist = !t.udemy && !player && !t.download && t.href === `/training/${t.slug}/`;
 const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
 ---
 <Base title={t.title} description={t.summary}>
@@ -21,9 +24,23 @@ const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
       <p class="lede">{t.summary}</p>
       {t.download
         ? <DownloadForm source={`training/${t.slug}`} next={t.download} cta={t.cta} />
-        : <p class="training-cta"><a class="btn" href={link}>{cta}</a></p>}
+        : <p class="training-cta"><a class="btn" href={player ? '#watch' : waitlist ? '#waitlist' : link}>{waitlist ? 'Join the waitlist' : cta}</a></p>}
     </div>
   </section>
+
+  {player && (
+    <section class="wrap section" id="watch">
+      <div class="player">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${player}`}
+          title={t.title}
+          loading="lazy"
+          allow="encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+  )}
 
   <section class="wrap section prose">
     <h2>What you'll learn</h2>
@@ -63,9 +80,17 @@ const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
     </div>
   </section>
 
-  {!t.download && <Newsletter source={`training/${t.slug}`} />}
+  {waitlist
+    ? <div id="waitlist"><Newsletter
+        source={`waitlist/${t.slug}`}
+        heading="Get an email when this opens"
+        text="This training is moving to a new home. Leave your email and you'll hear when it's ready, along with the weekly LufSec email. Unsubscribe anytime."
+      /></div>
+    : !t.download && <Newsletter source={`training/${t.slug}`} />}
 </Base>
 
 <style>
   .training-cta { margin-top: 28px; }
+  .player { max-width: 960px; aspect-ratio: 16 / 9; }
+  .player iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; }
 </style>

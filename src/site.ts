@@ -23,6 +23,15 @@ export const BLOG_URL = 'https://blog.lufsec.com';
 
 // Thinkific stays online for existing students while the plan is active.
 export const THINKIFIC = 'https://lufsec.thinkific.com';
+
+// Thinkific takes no new signups on free accounts from December 31, 2026.
+// While this is false, items with no new home yet link to their training page,
+// which shows a waitlist form. Set it to true to link to Thinkific again.
+export const THINKIFIC_OPEN: boolean = false;
+const onThinkific = (path: string, slug: string) =>
+  THINKIFIC_OPEN ? `${THINKIFIC}${path}` : `/training/${slug}/`;
+const openCta = (cta: string, moved = false) => (THINKIFIC_OPEN || moved ? cta : 'Join the waitlist');
+
 export const STUDENT_LOGIN = `${THINKIFIC}/users/sign_in`;
 
 export const NAV = [
@@ -61,6 +70,12 @@ export const KIT = {
 // The PDF behind the cheat sheet signup. Lives in public/downloads/.
 export const CHEAT_SHEET_PDF = '/downloads/llm-prompt-injection-cheat-sheet.pdf';
 
+// Free training hosted here instead of Thinkific. Until a value is set, that
+// item uses Thinkific, or its waitlist if THINKIFIC_OPEN is false.
+export const CAREER_GUIDE_PDF = ''; // e.g. '/downloads/cyber-security-career-guide.pdf'
+export const AWARENESS_VIDEO = ''; // YouTube video ID (unlisted is fine)
+export const INTRO_IOT_PLAYLIST = ''; // YouTube playlist ID (unlisted is fine)
+
 export const CONTACT = {
   email: 'info@lufsec.com',
   location: 'Winter Garden, Florida',
@@ -69,7 +84,7 @@ export const CONTACT = {
 /*
   COURSES
   Courses are moving to Udemy. Add each course's Udemy link to `udemy`. Until a
-  link is set, the button points to the course on Thinkific.
+  link is set, the button uses `thinkific` (see THINKIFIC_OPEN).
 */
 export const COURSES = [
   {
@@ -88,7 +103,7 @@ export const COURSES = [
     blurb:
       'Automotive security from the ground up: vehicle networks, CAN bus, key fobs and exploiting real vehicle systems.',
     udemy: '',
-    thinkific: `${THINKIFIC}/products/courses/car-hacking`,
+    thinkific: onThinkific('/products/courses/car-hacking', 'car-hacking'),
   },
   {
     title: 'IoT Hacking, Pentesting, and Exploitation',
@@ -118,20 +133,26 @@ export const FREE = [
   {
     title: 'Starting Your Cyber Security Career Guide',
     blurb: 'The roles, skills, certifications and the shortest route into the industry.',
-    href: `${THINKIFIC}/products/digital_downloads/cyber-security-career-guide`,
-    cta: 'Get the guide',
+    href: CAREER_GUIDE_PDF
+      ? '/training/cyber-security-career-guide/' // signup form, then /download/
+      : onThinkific('/products/digital_downloads/cyber-security-career-guide', 'cyber-security-career-guide'),
+    cta: openCta('Get the guide', !!CAREER_GUIDE_PDF),
   },
   {
     title: 'Introduction to IoT Hacking',
     blurb: 'A free starter course on how connected devices get attacked.',
-    href: `${THINKIFIC}/products/courses/intro-iot-hacking`,
-    cta: 'Start free',
+    href: INTRO_IOT_PLAYLIST
+      ? '/training/intro-iot-hacking/'
+      : onThinkific('/products/courses/intro-iot-hacking', 'intro-iot-hacking'),
+    cta: openCta('Start free', !!INTRO_IOT_PLAYLIST),
   },
   {
     title: 'Security Awareness Training for Corporate Users',
     blurb: 'Practical security awareness for teams, from phishing to passwords.',
-    href: `${THINKIFIC}/products/courses/security-awareness-training`,
-    cta: 'Start free',
+    href: AWARENESS_VIDEO
+      ? '/training/security-awareness-training/'
+      : onThinkific('/products/courses/security-awareness-training', 'security-awareness-training'),
+    cta: openCta('Start free', !!AWARENESS_VIDEO),
   },
   {
     title: 'Break the Bot',
