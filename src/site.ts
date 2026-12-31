@@ -72,7 +72,7 @@ export const CHEAT_SHEET_PDF = '/downloads/llm-prompt-injection-cheat-sheet.pdf'
 
 // Free training hosted here instead of Thinkific. Until a value is set, that
 // item uses Thinkific, or its waitlist if THINKIFIC_OPEN is false.
-export const CAREER_GUIDE_PDF = ''; // e.g. '/downloads/cyber-security-career-guide.pdf'
+export const CAREER_GUIDE_PDF = '/downloads/cyber-security-career-guide.pdf';
 export const AWARENESS_VIDEO = ''; // YouTube video ID (unlisted is fine)
 export const INTRO_IOT_PLAYLIST = ''; // YouTube playlist ID (unlisted is fine)
 
