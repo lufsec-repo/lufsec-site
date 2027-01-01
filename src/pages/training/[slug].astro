@@ -12,7 +12,7 @@ export function getStaticPaths() {
 const { t } = Astro.props as { t: Training };
 const link = t.udemy ? udemyLink(t.udemy) : t.href;
 const cta = t.udemy ? 'Enroll on Udemy' : t.cta;
-const player = t.playlist ? `${t.playlist[0]}?playlist=${t.playlist.slice(1).join(',')}&rel=0` : t.video ? `${t.video}?rel=0` : '';
+const player = t.video ? `${t.video}?rel=0` : '';
 // No home yet: the link would point back to this page, so offer the waitlist.
 const waitlist = !t.udemy && !player && !t.download && t.href === `/training/${t.slug}/`;
 const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
@@ -40,7 +40,24 @@ const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
           allowfullscreen
         ></iframe>
       </div>
-      {t.playlist && <p class="muted">{t.playlist.length} lessons. The next one starts when a lesson ends, or use the playlist button in the player.</p>}
+      {t.next && <p>Want the full hands-on course? <a href={udemyLink(t.next.href)}>See {t.next.title} on Udemy →</a></p>}
+      {t.note && <p class="muted">{t.note}</p>}
+      {t.lessons && (
+        <div class="lessons">
+          <h2>{t.lessons.length} lessons</h2>
+          <ol>{t.lessons.map((l) => <li>{l}</li>)}</ol>
+        </div>
+      )}
+      {t.next && (
+        <div class="callout">
+          <div>
+            <p class="eyebrow">Next step</p>
+            <h3>{t.next.title}</h3>
+            <p>{t.next.text}</p>
+          </div>
+          <a class="btn" href={udemyLink(t.next.href)}>Enroll on Udemy</a>
+        </div>
+      )}
     </section>
   )}
 
@@ -95,6 +112,8 @@ const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
 
 <style>
   .training-cta { margin-top: 28px; }
+  .lessons { margin: 32px 0; }
+  .lessons ol { padding-left: 1.4em; line-height: 1.9; }
   .player { max-width: 960px; aspect-ratio: 16 / 9; }
   .player iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; }
 </style>

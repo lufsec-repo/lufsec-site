@@ -2,7 +2,7 @@
 // the old /products/... URLs in public/_redirects), so keep slugs and titles stable.
 // To move a course, set `udemy` (or change `href`): the catalog links keep working.
 import { AWARENESS_QUIZ, type Question } from './quiz';
-import { AWARENESS_VIDEO, CAREER_GUIDE_PDF, COURSES, FREE, INTRO_IOT_VIDEOS } from './site';
+import { AWARENESS_VIDEO, CAREER_GUIDE_PDF, COURSES, FREE, INTRO_IOT_VIDEO } from './site';
 
 export interface Training {
   slug: string;
@@ -19,7 +19,9 @@ export interface Training {
   download?: string; // ask for an email first, then open this page
   pdf?: string; // file offered on /training/<slug>/download/
   video?: string; // YouTube video ID, played on the page instead of linking out
-  playlist?: string[]; // YouTube video IDs, for a course with several lessons
+  lessons?: string[]; // chapters of the video, in order
+  note?: string; // shown under the video
+  next?: { title: string; text: string; href: string }; // paid course offered after the video
   quiz?: Question[]; // shown under the video
 }
 
@@ -53,17 +55,39 @@ export const TRAINING: Training[] = [
     level: 'Basic',
     free: true,
     summary:
-      'Six free video lessons for getting started with IoT hacking: why devices are exposed, how to build a lab on a budget, the tools to use and how to dump firmware.',
+      'A free starter course on how connected devices get attacked: how IoT works, the OWASP IoT risks, common attacks, a smart bulb hacking lab and the countermeasures that stop them.',
     outcomes: [
-      'Understand why connected devices are easy targets',
-      'Choose an operating system and software for IoT testing',
-      'Build a hardware lab on a budget',
-      'See how firmware is dumped from a device for analysis',
+      'Explain how IoT devices, protocols and communication models work',
+      'Recognize common IoT attacks and the OWASP Internet of Things risks',
+      'Follow a hacking methodology, with a smart bulb as the example',
+      'Know the countermeasures that protect devices',
     ],
     who: 'Beginners with a basic interest in cybersecurity.',
     href: free('Introduction to IoT Hacking').href,
     cta: 'Start the free course',
-    playlist: INTRO_IOT_VIDEOS.length ? INTRO_IOT_VIDEOS : undefined,
+    video: INTRO_IOT_VIDEO || undefined,
+    lessons: [
+      'Introduction',
+      'What You Should Know',
+      'How the Internet of Things Works',
+      'IoT Technologies and Protocols',
+      'Communication Models',
+      'IoT Challenges',
+      'OWASP Internet of Things',
+      'IoT Attack Areas',
+      'Most Common IoT Attacks',
+      'Hacking Methodology for IoT',
+      'Hacking Smart Bulbs (Theory)',
+      'Hacking Smart Bulbs (Lab)',
+      'Securing IoT Devices',
+      'Conclusion',
+    ],
+    note: 'Recorded in 2019. The fundamentals still apply, but tools and product versions have changed since.',
+    next: {
+      title: 'IoT Hacking, Pentesting, and Exploitation',
+      text: 'Ready for hands-on work? The full course takes you through hardware and software attacks on IoT devices, from recon to exploitation.',
+      href: course('IoT Hacking').udemy,
+    },
   },
   {
     slug: 'prompt-hacking-for-llms-intro',
