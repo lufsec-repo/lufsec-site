@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Newsletter from '../../components/Newsletter.astro';
+import Quiz from '../../components/Quiz.astro';
 import DownloadForm from '../../components/DownloadForm.astro';
 import { TRAINING, type Training } from '../../training';
 import { udemyLink } from '../../site';
@@ -11,7 +12,7 @@ export function getStaticPaths() {
 const { t } = Astro.props as { t: Training };
 const link = t.udemy ? udemyLink(t.udemy) : t.href;
 const cta = t.udemy ? 'Enroll on Udemy' : t.cta;
-const player = t.playlist ? `videoseries?list=${t.playlist}&rel=0` : t.video ? `${t.video}?rel=0` : '';
+const player = t.playlist ? `${t.playlist[0]}?playlist=${t.playlist.slice(1).join(',')}&rel=0` : t.video ? `${t.video}?rel=0` : '';
 // No home yet: the link would point back to this page, so offer the waitlist.
 const waitlist = !t.udemy && !player && !t.download && t.href === `/training/${t.slug}/`;
 const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
@@ -39,8 +40,11 @@ const others = TRAINING.filter((o) => o.slug !== t.slug).slice(0, 3);
           allowfullscreen
         ></iframe>
       </div>
+      {t.playlist && <p class="muted">{t.playlist.length} lessons. The next one starts when a lesson ends, or use the playlist button in the player.</p>}
     </section>
   )}
+
+  {player && t.quiz && <Quiz questions={t.quiz} />}
 
   <section class="wrap section prose">
     <h2>What you'll learn</h2>

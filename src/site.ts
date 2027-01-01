@@ -74,7 +74,15 @@ export const CHEAT_SHEET_PDF = '/downloads/llm-prompt-injection-cheat-sheet.pdf'
 // item uses Thinkific, or its waitlist if THINKIFIC_OPEN is false.
 export const CAREER_GUIDE_PDF = '/downloads/cyber-security-career-guide.pdf';
 export const AWARENESS_VIDEO = ''; // YouTube video ID (unlisted is fine)
-export const INTRO_IOT_PLAYLIST = ''; // YouTube playlist ID (unlisted is fine)
+// YouTube video IDs, played in order on the Introduction to IoT Hacking page.
+export const INTRO_IOT_VIDEOS: string[] = [
+  'Be5MdzT3AfA', // Is your IoT device secure?
+  'DJUHX8IVTqA', // Choosing an operating system
+  'mv0aNwteAtQ', // Building a lab on a budget
+  'FYWWhWUWpzY', // Software you need
+  '2sNFeGkjqlE', // Pentesting hardware
+  'Yuc5Y_l0ytU', // Dumping firmware
+];
 
 export const CONTACT = {
   email: 'info@lufsec.com',
@@ -140,11 +148,11 @@ export const FREE = [
   },
   {
     title: 'Introduction to IoT Hacking',
-    blurb: 'A free starter course on how connected devices get attacked.',
-    href: INTRO_IOT_PLAYLIST
+    blurb: 'Free video lessons on building an IoT hacking lab and dumping your first firmware.',
+    href: INTRO_IOT_VIDEOS.length
       ? '/training/intro-iot-hacking/'
       : onThinkific('/products/courses/intro-iot-hacking', 'intro-iot-hacking'),
-    cta: openCta('Start free', !!INTRO_IOT_PLAYLIST),
+    cta: openCta('Start free', !!INTRO_IOT_VIDEOS.length),
   },
   {
     title: 'Security Awareness Training for Corporate Users',

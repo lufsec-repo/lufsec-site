@@ -1,7 +1,8 @@
 // Course pages at /training/<slug>/. Outside training catalogs link here (through
 // the old /products/... URLs in public/_redirects), so keep slugs and titles stable.
 // To move a course, set `udemy` (or change `href`): the catalog links keep working.
-import { AWARENESS_VIDEO, CAREER_GUIDE_PDF, COURSES, FREE, INTRO_IOT_PLAYLIST } from './site';
+import { AWARENESS_QUIZ, type Question } from './quiz';
+import { AWARENESS_VIDEO, CAREER_GUIDE_PDF, COURSES, FREE, INTRO_IOT_VIDEOS } from './site';
 
 export interface Training {
   slug: string;
@@ -18,7 +19,8 @@ export interface Training {
   download?: string; // ask for an email first, then open this page
   pdf?: string; // file offered on /training/<slug>/download/
   video?: string; // YouTube video ID, played on the page instead of linking out
-  playlist?: string; // YouTube playlist ID, for a course with several lessons
+  playlist?: string[]; // YouTube video IDs, for a course with several lessons
+  quiz?: Question[]; // shown under the video
 }
 
 const course = (topic: string) => COURSES.find((c) => c.topic === topic)!;
@@ -43,6 +45,7 @@ export const TRAINING: Training[] = [
     cta: 'Start the free course',
     forTeams: true,
     video: AWARENESS_VIDEO || undefined,
+    quiz: AWARENESS_QUIZ,
   },
   {
     slug: 'intro-iot-hacking',
@@ -50,17 +53,17 @@ export const TRAINING: Training[] = [
     level: 'Basic',
     free: true,
     summary:
-      'A free starter course on how connected devices get attacked: IoT components, common attacks, firmware weaknesses and the countermeasures that stop them.',
+      'Six free video lessons for getting started with IoT hacking: why devices are exposed, how to build a lab on a budget, the tools to use and how to dump firmware.',
     outcomes: [
-      'Identify IoT circuit board components',
-      'Understand common IoT attacks and firmware vulnerabilities',
-      'Try hardware hacking and penetration testing techniques',
-      'Recognize the countermeasures that protect devices',
+      'Understand why connected devices are easy targets',
+      'Choose an operating system and software for IoT testing',
+      'Build a hardware lab on a budget',
+      'See how firmware is dumped from a device for analysis',
     ],
     who: 'Beginners with a basic interest in cybersecurity.',
     href: free('Introduction to IoT Hacking').href,
     cta: 'Start the free course',
-    playlist: INTRO_IOT_PLAYLIST || undefined,
+    playlist: INTRO_IOT_VIDEOS.length ? INTRO_IOT_VIDEOS : undefined,
   },
   {
     slug: 'prompt-hacking-for-llms-intro',
