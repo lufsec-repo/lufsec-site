@@ -1,0 +1,66 @@
+---
+// Self-check quiz. Runs in the browser; answers are not sent or stored.
+import type { Question } from '../quiz';
+const { questions, pass = 75 } = Astro.props as { questions: Question[]; pass?: number };
+---
+<section class="wrap section" id="quiz">
+  <h2 class="section-title">Check what you learned</h2>
+  <p class="muted">{questions.length} questions. {pass}% or more is a pass. Your answers stay in your browser.</p>
+  <form class="quiz" data-pass={pass}>
+    {questions.map((item, i) => (
+      <fieldset data-answer={item.answer}>
+        <legend>{i + 1}. {item.q}</legend>
+        {item.options.map((o, n) => (
+          <label><input type="radio" name={`q${i}`} value={n} required /> <span>{o}</span></label>
+        ))}
+      </fieldset>
+    ))}
+    <button class="btn" type="submit">Check my answers</button>
+    <p class="result" role="status"></p>
+  </form>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.quiz').forEach((form) => {
+    const result = form.querySelector<HTMLElement>('.result')!;
+    const clear = () => {
+      form.querySelectorAll('.right, .wrong').forEach((el) => el.classList.remove('right', 'wrong'));
+      result.textContent = '';
+    };
+    form.addEventListener('change', clear);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clear();
+      const sets = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset')];
+      let right = 0;
+      sets.forEach((set) => {
+        const inputs = [...set.querySelectorAll<HTMLInputElement>('input')];
+        const answer = Number(set.dataset.answer);
+        const picked = inputs.findIndex((i) => i.checked);
+        if (picked === answer) right++;
+        else inputs[picked].closest('label')!.classList.add('wrong');
+        inputs[answer].closest('label')!.classList.add('right');
+      });
+      const score = Math.round((right / sets.length) * 100);
+      result.textContent =
+        score >= Number(form.dataset.pass)
+          ? `You passed: ${right} of ${sets.length} correct.`
+          : `${right} of ${sets.length} correct. The right answers are marked above. Watch the video again and retry.`;
+    });
+  });
+</script>
+
+<style>
+  .quiz { max-width: 760px; display: grid; gap: 28px; margin-top: 24px; }
+  fieldset { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card-2); padding: 20px 24px; margin: 0; display: grid; gap: 6px; }
+  legend { font: 700 1.05rem/1.4 var(--head); float: left; width: 100%; margin-bottom: 8px; }
+  label { display: flex; gap: 12px; align-items: baseline; padding: 8px 10px; border: 1px solid transparent; border-radius: var(--radius); cursor: pointer; }
+  label:hover { background: var(--card); }
+  label input { flex: none; width: auto; margin: 0; accent-color: var(--accent); }
+  .quiz :global(.right) { border-color: #3ddc97; }
+  .quiz :global(.right) span::after { content: ' ✓ Correct answer'; color: #3ddc97; font-weight: 700; }
+  .quiz :global(.wrong) { border-color: #ff6b6b; }
+  .quiz :global(.wrong) span::after { content: ' ✗ Your answer'; color: #ff6b6b; font-weight: 700; }
+  .btn { justify-self: start; cursor: pointer; }
+  .result { font-weight: 700; margin: 0; min-height: 1.65em; }
+</style>
